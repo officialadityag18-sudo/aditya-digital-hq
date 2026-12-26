@@ -28,6 +28,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
 @media(max-width:850px){.brands{grid-template-columns:1fr 1fr}.brand-card:last-child{grid-column:1/-1}.brand-card .desc{min-height:0}}
 @media(max-width:650px){nav{gap:14px;font-size:12px}.nav-cta{display:none}.hero{padding:75px 0 60px}.brands{grid-template-columns:1fr}.brand-card:last-child{grid-column:auto}.brand-card .desc{min-height:0}.statement{grid-template-columns:1fr}.side-note{padding:14px 0 0;border-left:0;border-top:1px solid #344357}.section{padding:35px 0 52px}.section-head{align-items:start;flex-direction:column;gap:7px}}
 @media(max-width:430px){.wrap{width:calc(100% - 32px)}header{height:70px}.brand img{width:32px;height:32px}.brand-word{font-size:14px}nav{gap:11px}nav a{font-size:11px}h1{font-size:52px}.brand-card{padding:21px}}
+@keyframes portrait-in{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes glow-pulse{0%,100%{box-shadow:0 0 16px rgba(140,228,209,.16)}50%{box-shadow:0 0 28px rgba(140,228,209,.34)}}
+.profile-photo{animation:portrait-in 1s cubic-bezier(.2,.8,.2,1) both,glow-pulse 5s ease-in-out 1s infinite}
+.reveal{opacity:0;transform:translateY(32px);filter:blur(5px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .8s ease}
+.reveal.is-visible{opacity:1;transform:none;filter:blur(0)}
+.brand-card.reveal:nth-child(2){transition-delay:100ms}.brand-card.reveal:nth-child(3){transition-delay:200ms}
+.social-link{transition:border-color .25s,transform .25s,background .25s,box-shadow .25s}
+.social-link:hover{background:rgba(140,228,209,.055);box-shadow:0 8px 26px rgba(0,0,0,.18)}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.btn:hover{box-shadow:0 10px 30px rgba(140,228,209,.12)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,11,18,.76);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -39,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
 </header>
 <main id="top">
 <section class="hero">
-<img class="profile-photo" src="india-gate.jpg" alt="Aditya at India Gate"><div class="eyebrow"><span class="pulse"></span>Aditya Digital Headquarters</div>
+<img class="profile-photo" src="india-gate.jpg" alt="Aditya at India Gate"><img class="profile-photo" src="india-gate.jpg" alt="Aditya at India Gate"><div class="eyebrow"><span class="pulse"></span>Aditya Digital Headquarters</div>
 <h1>One HQ.<br>Three brands.<br><em>Nine destinations.</em></h1>
 <p class="lead">A single home for the ideas, projects, and communities I’m building. Explore my personal profile, discover science and technology through Verse by Adi, and follow the mission of ForestWatch AI.</p>
 <div class="actions"><a class="btn primary" href="#ecosystem">Explore the ecosystem <span aria-hidden="true">↘</span></a><a class="btn" href="#about">About this HQ <span aria-hidden="true">↗</span></a></div>
@@ -89,6 +100,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);f
 </main>
 <footer><span><span class="footer-brand">ADITYA DIGITAL HQ.</span> © <span id="year">2026</span></span><span>One home for the work in progress.</span></footer>
 </div>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>document.getElementById("year").textContent=new Date().getFullYear();const revealTargets=document.querySelectorAll(".hero .eyebrow,.hero h1,.hero .lead,.hero .actions,.section-head,.intro,.brand-card,.statement");revealTargets.forEach(el=>el.classList.add("reveal"));const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target)}})},{threshold:.12,rootMargin:"0px 0px -45px 0px"});revealTargets.forEach(el=>observer.observe(el));</script>
 </body>
 </html>
